@@ -58,7 +58,68 @@ class InformePrescripciones extends React.Component {
       })
       .catch(err => console.log("err", err));
   };
+  componentDidMount = () => {
+    this.ListarSedes();
+    this.CargarUnidades();
+  };
+  CargarUnidades = async () => {
+    fetch(gsUrlApi + "/empresa_unidades/listar/5cac12055d717e661ea7b95b", {
+      method: "GET",
+      body: JSON.stringify(),
+      headers: {
+        "Content-Type": "application/json; charset=UTF-8",
+        Accept: "application/json"
+      }
+    })
+      .then(res => res.json())
+      .then(data => data)
+      .then(data => {
+        let items = [];
+        let lstDatos = data.datos;
+        for (let i = 0; i < lstDatos.length; i++) {
+          let objUnidades = {};
+          objUnidades.value = lstDatos[i].Codigo;
+          objUnidades.label = lstDatos[i].Nombre;
+          objUnidades.Codigo = lstDatos[i].Codigo;
+          objUnidades.Empresa = lstDatos[i].Empresa;
+          items.push(objUnidades);
+        }
+        this.setState(state => ({
+          ...state,
+          DataUnidades: items
+        }));
+      })
+      .catch(err => console.log("err", err));
+  };
 
+  ListarSedes = () => {
+    fetch(gsUrlApi + "/empresa_sedes/listar/1", {
+      method: "GET",
+      body: JSON.stringify(),
+      headers: {
+        "Content-Type": "application/json; charset=UTF-8",
+        Accept: "application/json"
+      }
+    })
+      .then(res => res.json())
+      .then(data => data)
+      .then(data => {
+        let items = [];
+        let lstDatos = data.datos;
+        for (let i = 0; i < lstDatos.length; i++) {
+          let objAcciones = {};
+          objAcciones.value = lstDatos[i].Codigo;
+          objAcciones.label = lstDatos[i].Codigo + " - " + lstDatos[i].Nombre;
+          items.push(objAcciones);
+        }
+        this.setState(state => ({
+          ...state,
+          arraySedes: items
+        }));
+      })
+      .catch(err => {
+      })
+    }
   ListarSedes = () => {
     fetch(gsUrlApi + "/empresa_sedes/listar/1", {
       method: "GET",

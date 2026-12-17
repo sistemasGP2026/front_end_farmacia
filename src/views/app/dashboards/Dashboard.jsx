@@ -7,7 +7,7 @@ import {
   DevolucionesResumenWidget
 } from "components/widgets/chartwidgets";
 import { MinibarWidgets } from "components/widgets/chartwidgets";
-import { gsUrlApi } from "config/configServer";
+import { gsUrlApi } from "config/configServer"; 
 
 const Dashboard = ({ sidebarTheme, layoutTheme }) => {
   const [archivedData, setArchivedData] = useState({

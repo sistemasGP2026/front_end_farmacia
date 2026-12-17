@@ -69,6 +69,7 @@ const LatestActivity = (props) => {
                 <h4 className="d-block text-center mb-0 text-muted">{formatNumber(resumen.total)}</h4>
                 <small className="d-block text-center mb-2 text-muted">
                   Total
+                  Total
                 </small>
               </div>
             </div>
@@ -79,12 +80,14 @@ const LatestActivity = (props) => {
                   <h4 className="mb-0 text-dark fs-20">{formatNumber(resumen.solicitadas)}</h4>
                 </div>
                 <small className="text-muted ml-3">Solicitadas</small>
+                <small className="text-muted ml-3">Solicitadas</small>
               </div>
               <div className="d-flex flex-column justify-content-center border-top border-bottom py-3 mt-3 mb-3">
                 <div className="d-flex align-items-center">
                   <div className="dot-indicator bg-warning mt-1 mr-2"></div>
                   <h4 className="mb-0 text-dark fs-20">{formatNumber(resumen.dispensadas)}</h4>
                 </div>
+                <small className="text-muted ml-3">Dispensadas</small>
                 <small className="text-muted ml-3">Dispensadas</small>
               </div>
               <div className="d-flex flex-column justify-content-center">
@@ -93,7 +96,13 @@ const LatestActivity = (props) => {
                   <h4 className="mb-0 text-dark fs-20">{formatNumber(resumen.entregadas)}</h4>
                 </div>
                 <small className="text-muted ml-3">Entregadas</small>
+                <small className="text-muted ml-3">Entregadas</small>
               </div>
+              {props.error ? (
+                <small className="text-danger d-block mt-3">
+                  No fue posible cargar la informacion en tiempo real.
+                </small>
+              ) : null}
               {props.error ? (
                 <small className="text-danger d-block mt-3">
                   No fue posible cargar la informacion en tiempo real.
