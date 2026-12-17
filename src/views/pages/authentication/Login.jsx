@@ -74,6 +74,7 @@ const Login = props => {
                                         arrayTemp.push(objTemp) 
                                     } 
                                     setDataBodega(arrayTemp) 
+                                    localStorage.setItem('Bodegas', JSON.stringify(arrayTemp))
                                     setEstadoBodega(true)
                                 }else{ 
                                     alert('El usuario no tiene bodegas asignadas') 

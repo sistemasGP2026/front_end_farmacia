@@ -14,6 +14,8 @@ import { Table } from "reactstrap";
 import Button from "components/button/Button";
 import { Scrollbars } from "react-custom-scrollbars";
 import TextField from '@material-ui/core/TextField';
+import Select from "react-select";
+import "./Filtros.css";
 
 const mapStateToProps = state => {
     return {
@@ -34,7 +36,8 @@ class CargarUsuarios extends React.Component {
             DataPacientes: [],
             DataPabellon: [],
             DataUnidadFuncional: [],
-            DataMedicos: []
+            DataMedicos: [],
+            DataMedicamentos: []
         }
     }
 
@@ -108,6 +111,12 @@ class CargarUsuarios extends React.Component {
                 this.setState(state => ({
                     ...state, DataMedicos: data.datos.Medico
                 }))
+                if (data.datos.Medicamentos) {
+                    data.datos.Medicamentos.sort((a, b) => a.Nombre.localeCompare(b.Nombre));
+                    this.setState(state => ({
+                        ...state, DataMedicamentos: data.datos.Medicamentos
+                    }))
+                }
             })
             .catch(err => console.log("err", err));
 
@@ -132,8 +141,8 @@ class CargarUsuarios extends React.Component {
 
     onInputchange = data => {
         if (data) {
-            let name = data.target.name;
-            let value = data.target.value;
+            let name = data.target.name; 
+            let value = data.target.type === "checkbox" ? data.target.checked : data.target.value;
             this.setState(state => ({
                 ...state, [name]: value,
             }));
@@ -150,6 +159,7 @@ class CargarUsuarios extends React.Component {
         this.setState(state => ({ ...state, select_Pabellon: "", }));
         this.setState(state => ({ ...state, select_Paciente: "", }));
         this.setState(state => ({ ...state, select_Unidad: "", }));
+        this.setState(state => ({ ...state, select_Medicamento: null, InconsistenciaDispensacion: false }));
     }
     OcultarFiltros = () => {
         this.setState({ EstateFiltro: !this.state.EstateFiltro });
@@ -263,6 +273,47 @@ class CargarUsuarios extends React.Component {
                                             </select>
                                         </div>
                                     </div>
+                                    {this.props.MostrarFiltrosDispensacion && (
+                                        <div className="row pb-4">
+                                            <div className="col-md-4">
+                                                <label htmlFor="select_Medicamento">Medicamento</label>
+                                                <Select
+                                                    inputId="select_Medicamento"
+                                                    classNamePrefix="filtro-medicamento"
+                                                    className="w-100"
+                                                    isClearable
+                                                    placeholder="Buscar medicamento..."
+                                                    noOptionsMessage={() => "Sin resultados"}
+                                                    options={this.state.DataMedicamentos.map(medicamento => ({
+                                                        value: medicamento.Nombre,
+                                                        label: medicamento.Nombre
+                                                    }))}
+                                                    value={this.state.select_Medicamento}
+                                                    onChange={medicamento => this.setState({ select_Medicamento: medicamento })}
+                                                />
+                                                <input
+                                                    type="hidden"
+                                                    name="select_Medicamento"
+                                                    value={this.state.select_Medicamento ? this.state.select_Medicamento.value : ""}
+                                                />
+                                            </div>
+                                            <div className="col-md-4 d-flex mt-4 align-items-center">
+                                                <div className={`dispensacion-inconsistencia-filter${this.state.InconsistenciaDispensacion ? " is-active" : ""}`}>
+                                                    <input
+                                                        className="dispensacion-inconsistencia-checkbox"
+                                                        type="checkbox"
+                                                        id="check_InconsistenciaDispensacion"
+                                                        name="InconsistenciaDispensacion"
+                                                        checked={!!this.state.InconsistenciaDispensacion}
+                                                        onChange={this.onInputchange}
+                                                    />
+                                                    <label htmlFor="check_InconsistenciaDispensacion">
+                                                        Solo con inconsistencia de dispensación
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
                                     <div className="plr-15 mb-2 text-right">
                                         <div className=" d-inline">
                                             <Button type="submit" className="c-btn c-success">

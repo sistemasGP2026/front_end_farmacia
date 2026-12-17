@@ -252,6 +252,8 @@ class CargarUsuarios extends React.Component {
       Filtros.IdentificacionPaciente = e.target.select_Paciente.value
       Filtros.NombreUnidadFuncional = e.target.select_Unidad.value
       Filtros.NombrePabellon = e.target.select_Pabellon.value
+      Filtros.Medicamento = e.target.select_Medicamento ? e.target.select_Medicamento.value : ""
+      Filtros.InconsistenciaDispensacion = e.target.elements.InconsistenciaDispensacion.checked
       Filtros.FechaInicio = e.target.input_FechaInicio.value
       Filtros.FechaFin = e.target.input_FechaFin.value
       Filtros.Sede = Sede.value;
@@ -403,6 +405,7 @@ class CargarUsuarios extends React.Component {
               <div className="contact-container ">
                 <Filtros
                   Ruta={"prescripciones"}
+                  MostrarFiltrosDispensacion
                   Consultar={data => this.Consultar(data)}
                   FiltraPacientes={data => this.FiltraPacientes(data)}
                 />

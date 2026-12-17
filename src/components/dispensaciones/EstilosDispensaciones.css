@@ -1,3 +1,110 @@
 .cursor-pointer {
     cursor: pointer;
 }
+.dispensacion-row-legend {
+    align-items: center;
+    background: #f7f9fa;
+    border: 1px solid #dfe5e8;
+    border-left: 3px solid #66818a;
+    border-radius: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 9px 12px;
+}
+
+.dispensacion-row-legend-title {
+    color: #43545a;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 4px;
+}
+
+.dispensacion-row-legend-item {
+    align-items: center;
+    background: #fff;
+    border: 1px solid #e1e6e9;
+    border-radius: 4px;
+    color: #34434a;
+    display: inline-flex;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    min-height: 30px;
+    padding: 5px 9px;
+}
+
+.dispensacion-row-legend-swatch {
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+    flex: 0 0 14px;
+    height: 14px;
+    margin-right: 7px;
+    width: 14px;
+}
+
+.dispensacion-action-cell {
+    min-width: 1px;
+    padding-right: 0;
+    padding-left: 0;
+    white-space: nowrap;
+}
+
+.dispensacion-action-btn {
+    align-items: center;
+    background: #fff;
+    border: 1px solid #d9dee7;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(16, 24, 40, 0.08);
+    color: #4b5563;
+    cursor: pointer;
+    display: inline-flex;
+    height: 36px;
+    justify-content: center;
+    margin: 4px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    width: 36px;
+}
+
+.dispensacion-action-btn:hover {
+    box-shadow: 0 8px 18px rgba(16, 24, 40, 0.14);
+    transform: translateY(-1px);
+}
+
+.dispensacion-action-btn .MuiSvgIcon-root {
+    font-size: 20px;
+}
+
+.dispensacion-action-btn.delete {
+    background: #fff1f2;
+    border-color: #fecdd3;
+    color: #dc2626;
+}
+
+.dispensacion-action-btn.delete:hover {
+    background: #ffe4e6;
+    border-color: #fda4af;
+}
+
+.dispensacion-action-btn.inconsistencia {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #d97706;
+}
+
+.dispensacion-action-btn.inconsistencia:hover {
+    background: #fef3c7;
+    border-color: #fcd34d;
+}
+
+.dispensacion-action-btn.inconsistencia.activa {
+    background: #fef2f2;
+    border-color: #fca5a5;
+    color: #dc2626;
+}
+
+.dispensacion-action-btn.inconsistencia.activa:hover {
+    background: #fee2e2;
+    border-color: #f87171;
+}

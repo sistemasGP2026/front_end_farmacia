@@ -37,7 +37,15 @@ import {
   InformePrescripcionesArchivadas,
   InformeDispensacionesDescuento,
   InformePrescripcionesPeriodo,
-  InformeRequisiciones
+  InformeRequisiciones,
+  InformeTiempoCicloDispensacion,
+  InformeAdherenciaSeguimientoDispensacion,
+  ServiciosSeguimiento,
+  SeguimientosAlmacenamientos,
+  MedicamentoPendientes,
+  ConciliacionMedicamentos,
+  DashboardConciliacionMedicamentos,
+  InformeAuditoriaDispensaciones
 } from "views/app/index";
 import Board from "components/scrumboard/Board";
 
@@ -134,6 +142,7 @@ import SpinnersPage from "views/reactStrapComponent/SpinnersPage";
 const dashboardRoutes = [
   { path: "/dashboard", component: Dashboard },
   { path: "/e-commerce", component: ECommerce },
+  { path: "/DashboardConciliacionMedicamentos", component: DashboardConciliacionMedicamentos },
   { path: "/analytics", component: Analytics },
   { path: "/chat", component: Chat },
   { path: "/contact", component: Contact },
@@ -173,8 +182,17 @@ const dashboardRoutes = [
   { path: "/SolicitudesDevolucionesPendientes", component: DevolucionesAprovechamientoPendientes},
   { path: "/SolicitudesDevolucionesConfirmadas", component: SolicitudesDevolucionesConfirmadas},
   { path: "/InformeDispensacionesDescuento", component: InformeDispensacionesDescuento},
-  
+  { path: "/InformeTiempoCicloDispensacion", component: InformeTiempoCicloDispensacion},
   { path: "/RecepcionesRequisicionesRecibidas", component: recepcionesRequisicionesRecibidas},
+  { path: "/InformeAdherenciaSeguimientoDispensacion", component: InformeAdherenciaSeguimientoDispensacion},
+  { path: "/ServiciosSeguimiento", component: ServiciosSeguimiento},
+  { path: "/SeguimientosAlmacenamientos", component: SeguimientosAlmacenamientos},
+  { path: "/AuditoriaDispensaciones", component: InformeAuditoriaDispensaciones },
+  {
+    path: "/ConciliacionMedicamentos",
+    component: ConciliacionMedicamentos
+  },
+  { path: "/MedicamentoPendientes", component: MedicamentoPendientes },
   // page route
   { path: "/profile", component: UserProfile },
   // Form Route

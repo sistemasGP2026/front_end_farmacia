@@ -24,6 +24,7 @@ import {
 import { confirmAlert } from "react-confirm-alert";
 import "./EstilosDispensaciones.css";
 import Select from "react-select";
+import ReportProblemOutlinedIcon from '@material-ui/icons/ReportProblemOutlined';
 
 let piso = '';
 let pabellon = '';
@@ -1389,7 +1390,91 @@ class RequisicionesForm extends React.Component {
         }))
     }
 
+    ConfirmarInconsistencia = (medicamento) => {
+        confirmAlert({
+            title: "Aviso!",
+            message: "¿Desea marcar la prescripción como pendiente por dispensar?",
+            buttons: [
+                {
+                    label: "Si",
+                    onClick: () => this.MarcarInconsistencia(medicamento),
+                },
+                {
+                    label: "No",
+                    onClick: '',
+                }
+            ]
+        });
+    }
 
+    MarcarInconsistencia = (data) => {
+        let ObjSesion = JSON.parse(localStorage.getItem('Usuario'))
+        let medicamentoBase = data.ArrayMedicamentos ? { ...data.ArrayMedicamentos } : { ...data };
+        let fechaInconsistencia = new Date();
+        let objMedicamento = {
+            _id: medicamentoBase._id,
+            InconsistenciaDispensacion: true,
+            FechaInconsistencia: fechaInconsistencia,
+            UsuarioInconsistencia: ObjSesion.Usuario.NombreCompleto,
+            IdentificacionUsuarioInconsistencia: ObjSesion.Usuario.Identificacion,
+        };
+
+        fetch(gsUrlApi + '/prescripciones/actualizar', {
+            method: 'POST',
+            body: JSON.stringify(objMedicamento),
+            headers: {
+                'Content-Type': 'application/json; charset=UTF-8',
+                Accept: 'application/json'
+            }
+        })
+            .then(res => res.json())
+            .then(data => data)
+            .then(() => {
+                let nuevoArray = this.state.ListaPedido.map((elemento) => {
+                    let idActual = elemento.ArrayMedicamentos ? elemento.ArrayMedicamentos._id : elemento._id;
+
+                    if (idActual !== objMedicamento._id) {
+                        return elemento;
+                    }
+
+                    if (elemento.ArrayMedicamentos) {
+                        return {
+                            ...elemento,
+                            ArrayMedicamentos: {
+                                ...elemento.ArrayMedicamentos,
+                                InconsistenciaDispensacion: true,
+                                FechaInconsistencia: fechaInconsistencia,
+                                UsuarioInconsistencia: ObjSesion.Usuario.NombreCompleto,
+                                IdentificacionUsuarioInconsistencia: ObjSesion.Usuario.Identificacion,
+                            }
+                        };
+                    }
+
+                    return {
+                        ...elemento,
+                        InconsistenciaDispensacion: true,
+                        FechaInconsistencia: fechaInconsistencia,
+                        UsuarioInconsistencia: ObjSesion.Usuario.NombreCompleto,
+                        IdentificacionUsuarioInconsistencia: ObjSesion.Usuario.Identificacion,
+                    };
+                });
+
+                this.setState(state => ({
+                    ...state, ListaPedido: nuevoArray,
+                }))
+
+                confirmAlert({
+                    message: "Prescripción marcada como inconsistencia al dispensar",
+                    buttons: [
+                        {
+                            label: "Aceptar",
+                            onClick: '',
+                        }
+                    ]
+                });
+            })
+            .catch(err => this.AlertaError(err?.message || err));
+    }
 
     procesarMedicamentoEliminar = () => {
         let medicamento = this.state.objetoEliminacion;
@@ -1772,6 +1857,47 @@ class RequisicionesForm extends React.Component {
 
                         <div className="contact-table">
                             {this.state.ListaPedido && this.state.ListaPedido.length ? (
+                                 <>
+                                 <div
+                                   className="dispensacion-row-legend"
+                                   aria-label="Significado de los colores de las filas"
+                                 >
+                                   <span className="dispensacion-row-legend-title">
+                                     Colores Informativos
+                                   </span>
+                                   <div className="dispensacion-row-legend-item">
+                                     <span
+                                       className="dispensacion-row-legend-swatch"
+                                       style={{ backgroundColor: "#FEC180" }}
+                                       aria-hidden="true"
+                                     />
+                                     No POS
+                                   </div>
+                                   <div className="dispensacion-row-legend-item">
+                                     <span
+                                       className="dispensacion-row-legend-swatch"
+                                       style={{ backgroundColor: "#eba4a4" }}
+                                       aria-hidden="true"
+                                     />
+                                     Aprovechamiento
+                                   </div>
+                                   <div className="dispensacion-row-legend-item">
+                                     <span
+                                       className="dispensacion-row-legend-swatch"
+                                       style={{ backgroundColor: "#5fff9e" }}
+                                       aria-hidden="true"
+                                     />
+                                     Productos asignados
+                                   </div>
+                                   <div className="dispensacion-row-legend-item">
+                                     <span
+                                       className="dispensacion-row-legend-swatch"
+                                       style={{ backgroundColor: "#f87171" }}
+                                       aria-hidden="true"
+                                     />
+                                     Inconsistencia de dispensación
+                                   </div>
+                                 </div>
                                 <Table hover className="mb-0 border">
                                     <thead className="">
                                         <tr>
@@ -1791,8 +1917,16 @@ class RequisicionesForm extends React.Component {
                                     </thead>
                                     <tbody className="">
                                         {this.state.ListaPedido.map((e, i) => {
+                                             const tieneInconsistencia =
+                                             e.ArrayMedicamentos?.InconsistenciaDispensacion === true ||
+                                             e.InconsistenciaDispensacion === true;
                                             return (
-                                                <tr key={i} style={{ backgroundColor: e.ColorBorder }}>
+                                                <tr key={i}
+                                                style={{
+                                                  backgroundColor: tieneInconsistencia
+                                                    ? "#f87171"
+                                                    : e.ColorBorder,
+                                                }}>
                                                     <td style={{ width: "120px" }}>
                                                         <div className="">{e.FechaRegistro.substring(0, 10)} Hora: {e.FechaRegistro.substring(11, 16)}</div>
                                                         <div className="">{"Tipo: "}
@@ -1831,20 +1965,42 @@ class RequisicionesForm extends React.Component {
                                                             }
                                                         </div>
                                                     </td>
-                                                    <td style={{ minWidth: "1px", paddingRight: "0px", paddingLeft: "0px" }}>
-                                                        <div className="btn ml-1 mt-1">
+                                                    <td className="text-center dispensacion-action-cell">
+                                                        <div className="dispensacion-action-btn delete">
                                                             <span
-                                                                class="material-symbols-outlined text-danger"
+                                                                className="material-symbols-outlined"
                                                                 onClick={() => this.EliminarMedicamento(e)}
                                                             >
                                                                 <DeleteIcon />
-                                                            </span></div>
+                                                            </span>
+                                                        </div>
+                                                        {
+                                                            e.ArrayMedicamentos?.InconsistenciaDispensacion == true || e.InconsistenciaDispensacion == true
+                                                            ?<div className={"dispensacion-action-btn inconsistencia activa"}>
+                                                                <span
+                                                                    className="material-symbols-outlined"
+                                                                    title={"Prescripción marcada como pendiente por dispensar"}
+                                                                >
+                                                                    <ReportProblemOutlinedIcon />
+                                                                </span>
+                                                            </div>
+                                                            :<div className={"dispensacion-action-btn inconsistencia "}>
+                                                                <span
+                                                                    className="material-symbols-outlined"
+                                                                    title={"Marcar como pendiente por dispensar"}
+                                                                    onClick={() => this.ConfirmarInconsistencia(e)}
+                                                                >
+                                                                    <ReportProblemOutlinedIcon />
+                                                                </span>
+                                                            </div>
+                                                        } 
                                                     </td>
                                                 </tr>
                                             );
                                         })}
                                     </tbody>
                                 </Table>
+                                </>
                             ) : (
                                 <div className="text-center no-found-message">
                                     <br /><br /><br /><br />

@@ -36,6 +36,15 @@ import InformePrescripcionesArchivadas from "views/app/InformePrescripcionesArch
 import InformeDispensacionesDescuento from "views/app/InformeDispensacionesDescuento"
 import InformePrescripcionesPeriodo from "views/app/InformePrescripcionesPeriodo"
 import InformeRequisiciones from "views/app/InformeRequisiciones"
+import InformeTiempoCicloDispensacion from "views/app/InformeTiempoCicloDispensacion"
+import SeguimientosAlmacenamientos from "views/app/SeguimientosAlmacenamientos"
+import InformeAdherenciaSeguimientoDispensacion from "views/app/InformeAdherenciaSeguimientoDispensacion"
+import ServiciosSeguimiento from "views/app/ServiciosSeguimiento"
+import MedicamentoPendientes from "views/app/MedicamentoPendientes";
+import ConciliacionMedicamentos from "views/app/ConciliacionMedicamentos";
+import DashboardConciliacionMedicamentos from "views/app/dashboards/ConciliacionMedicamentos";
+import InformeAuditoriaDispensaciones from "views/app/InformeAuditoriaDispensaciones";
+
 
 export {
   Chat,
@@ -75,5 +84,13 @@ export {
   InformePrescripcionesArchivadas,
   InformeDispensacionesDescuento,
   InformePrescripcionesPeriodo,
-  InformeRequisiciones
+  InformeRequisiciones,
+  InformeTiempoCicloDispensacion
+  ,SeguimientosAlmacenamientos
+  ,InformeAdherenciaSeguimientoDispensacion
+  ,ServiciosSeguimiento,
+  MedicamentoPendientes,
+  ConciliacionMedicamentos,
+  DashboardConciliacionMedicamentos,
+  InformeAuditoriaDispensaciones,
 };

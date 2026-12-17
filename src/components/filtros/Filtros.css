@@ -1,0 +1,41 @@
+.dispensacion-inconsistencia-filter {
+    align-items: center;
+    background: #f7f9fa;
+    border: 1px solid #dfe5e8;
+    border-radius: 4px;
+    display: flex;
+    min-height: 42px;
+    padding: 8px 11px;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.dispensacion-inconsistencia-filter:hover {
+    border-color: #b8c5ca;
+}
+
+.dispensacion-inconsistencia-filter.is-active {
+    background: #fff1f2;
+    border-color: #fca5a5;
+}
+
+.dispensacion-inconsistencia-checkbox {
+    accent-color: #b42318;
+    cursor: pointer;
+    flex: 0 0 18px;
+    height: 18px;
+    margin: 0;
+    width: 18px;
+}
+
+.dispensacion-inconsistencia-filter label {
+    color: #36434a;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+    margin: 0 0 0 9px;
+}
+
+.dispensacion-inconsistencia-filter.is-active label {
+    color: #8f1d18;
+}
