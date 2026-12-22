@@ -8,6 +8,7 @@ switch (sAmbiente) {
     gsUrlApi = "http://10.10.1.15:3019";
     break;
   default:
-    gsUrlApi = "http://localhost:3019";
+    // En Vercel la direccion llega en la variable REACT_APP_API_URL.
+    gsUrlApi = (process.env.REACT_APP_API_URL || "http://localhost:3019").replace(/\/+$/, "");
     break;
 }
