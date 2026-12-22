@@ -26,8 +26,8 @@ const Header = props => {
   };
 
   const ListarSedes = () => {
-    let ObjSesion = JSON.parse(localStorage.getItem("Usuario") || "null");
-    if (ObjSesion && ObjSesion.Usuario) {
+    let ObjSesion = JSON.parse(localStorage.getItem("Usuario"));
+    if (ObjSesion.Usuario) {
       let objSede = ObjSesion.Usuario.Sede;
       let objBodega = ObjSesion.Usuario.Bodega;
       setUsuario(ObjSesion.Usuario.NombreCompleto);
