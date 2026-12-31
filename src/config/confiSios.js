@@ -1,1 +1,1 @@
-export const ApiSios = 'http://10.10.1.15:8085/ApiFarmaciaServices/api/Farmacia';
+export const ApiSios = 'https://gestionsaludcartagena.arcm.com.co/ApiFarmaciaServices/api/Farmacia';
