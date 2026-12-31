@@ -177,7 +177,7 @@ class ConciliacionMedicamentos extends React.Component {
 
   consultarPaciente = async (Identificacion) => {
       fetch(
-        "http://10.10.1.15/ArmadoCuentas/api/ArmadoCuentas/obtenerDatosSios",
+        "https://gestionsaludcartagena.arcm.com.co/ArmadoCuentas/api/ArmadoCuentas/obtenerDatosSios",
         {
           method: "POST",
           body: JSON.stringify({
