@@ -216,16 +216,8 @@ class CargarUsuarios extends React.Component {
       .then(data => data)
       .then((data) => {
         let lstDatos = data.datos;
-        lstDatos.sort(function (a, b) {
-          if (a.NombrePaciente > b.NombrePaciente) {
-            return 1;
-          }
-          if (a.NombrePaciente < b.NombrePaciente) {
-            return -1;
-          }
-          // a must be equal to b
-          return 0;
-        });
+        // por fecha, lo mas reciente al final
+        lstDatos.sort((a, b) => (a.FechaRegistro || "").localeCompare(b.FechaRegistro || ""));
         let fecha = new Date(); //Fecha actual
         var dias = 1; // Número de días a agregar
         fecha.setDate(fecha.getDate() + dias);
