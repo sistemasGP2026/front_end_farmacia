@@ -1354,6 +1354,32 @@ class RequisicionesForm extends React.Component {
     //     ...state, DispensModel: !this.state.DispensModel
     // }))
     //----------------------------------
+    // --- stock fijo 100 (comportamiento anterior, sin consultar existencias ZEUS) ---
+    if (array && lstDatos && lstDatos[0] && lstDatos[0].Productos) {
+      for (let i = 0; i < lstDatos[0].Productos.length; i++) {
+        lstDatos[0].Productos[i].RegistroInvima = "REG001";
+        lstDatos[0].Productos[i].vencimientoinvima = "";
+        lstDatos[0].Productos[i].CodigoCum = "";
+        lstDatos[0].Productos[i].Lote = "FSA20415";
+        lstDatos[0].Productos[i].FechaVencimiento = "2024-12-31";
+        lstDatos[0].Productos[i].Stock = "100";
+      }
+      this.state.ListaMedicamentos = lstDatos[0].Productos;
+      this.setState(state => ({
+        ...state,
+        ValueMedicamento: this.state.ListaPedido[IndexMedicamento]
+      }));
+      if (this.state.ListaPedido[IndexMedicamento].Productos) {
+        this.setState(state => ({
+          ...state,
+          MedicamentoZeus: this.state.ListaPedido[IndexMedicamento].Productos
+        }));
+      }
+      this.setState(state => ({ ...state, PreloadRelcaion: false }));
+      this.setState(state => ({ ...state, DispensModel: !this.state.DispensModel }));
+      return;
+    }
+    // --- fin stock fijo 100 ---
     if (array) {
       array = array.toString();
       if (array) {
